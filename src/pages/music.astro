@@ -19,13 +19,13 @@ class Component extends DCLogic {
       : { c3: '#0D75FF', ink: '#06004F', c1t2: '#FFE9CB', c1t: '#FFD498', c1s: '#DA9C52', c2t2: '#FFFFB2', c2t: '#FFFF66', c2s: '#DAD90C', c3t2: '#B6D6FF', c3t: '#6EACFF', c3s: '#0C63E5', c3s2: '#0B50C7', inkt2: '#DAD9E5', inkt: '#8F8CB0', inks: '#44407B',
           feet: '/img/3158011276013d83711bb27602b51c9d.svg', face: '/img/2ac2e11622894fe7bb1beb7b16ff1073.svg', ll: '/img/cf15f1c2637f88e122436c2324745efd.svg' });
     const all = [
-      { title: 'Surround Yourself With Goodness', who: 'Doggy Heaven', year: '2026', g: 'dh', spotify: true, cover: '/img/a94bd7995ac043390cf0f8bc5baf7952.jpg' },
-      { title: 'Welcome to Doggy Heaven', who: 'Doggy Heaven', year: '2023', g: 'dh', spotify: true, cover: '/img/a399456c13cc9d53cf3dc434bad82229.jpg' },
-      { title: 'Give it Up', who: 'Try, Try, Try', year: '2019', g: 'ttt', spotify: true, cover: '/img/596468bddecfcd39f96dcd8f9b451077.jpg' },
-      { title: 'V', who: 'Luke Leighfield', year: '2015', g: 'solo', spotify: true, cover: '/img/d2ce36601c9aef7ec0f6583ba0f81c40.jpg' },
-      { title: 'New Season', who: 'Luke Leighfield', year: '2012', g: 'solo', spotify: true, cover: '/img/04205c8f29857864a8961cd66c2ff1d4.jpg' },
-      { title: 'Split EP', who: 'Luke Leighfield & Jose Vanders', year: '2011', g: 'split', spotify: true, cover: '/img/792a1bea00f071d346e66235f0987e8c.jpg' },
-      { title: 'Have You Got Heart?', who: 'Luke Leighfield', year: '2009', g: 'solo', spotify: true, cover: '/img/9d3af4b3508cd5d86c2ea49c5e274b12.jpg' },
+      { title: 'Surround Yourself With Goodness', who: 'Doggy Heaven', year: '2026', g: 'dh', spotify: 'https://open.spotify.com/album/2WFNNO4R1TBZZH0SRVGPFV', cover: '/img/a94bd7995ac043390cf0f8bc5baf7952.jpg' },
+      { title: 'Welcome to Doggy Heaven', who: 'Doggy Heaven', year: '2023', g: 'dh', spotify: 'https://open.spotify.com/album/1M3Mkr2k49fAxgr6u3GF1K', cover: '/img/a399456c13cc9d53cf3dc434bad82229.jpg' },
+      { title: 'Give it Up', who: 'Try, Try, Try', year: '2019', g: 'ttt', spotify: 'https://open.spotify.com/track/1yMbnGjEfFDJn6ZXwCdwoa', cover: '/img/596468bddecfcd39f96dcd8f9b451077.jpg' },
+      { title: 'V', who: 'Luke Leighfield', year: '2015', g: 'solo', spotify: 'https://open.spotify.com/album/3V2DGeRg9S2qIEPbhfju82', cover: '/img/d2ce36601c9aef7ec0f6583ba0f81c40.jpg' },
+      { title: 'New Season', who: 'Luke Leighfield', year: '2012', g: 'solo', spotify: 'https://open.spotify.com/album/4GlaB9AeB54bYzcvvT0qMZ', cover: '/img/04205c8f29857864a8961cd66c2ff1d4.jpg' },
+      { title: 'Split EP', who: 'Luke Leighfield & Jose Vanders', year: '2011', g: 'split', spotify: 'https://open.spotify.com/album/2pr3Hxd4HnHOQNNPPH3vxo', cover: '/img/792a1bea00f071d346e66235f0987e8c.jpg' },
+      { title: 'Have You Got Heart?', who: 'Luke Leighfield', year: '2009', g: 'solo', spotify: 'https://open.spotify.com/album/6R2tk3SKGTn5ixoCIOB6DM', cover: '/img/9d3af4b3508cd5d86c2ea49c5e274b12.jpg' },
       { title: 'Fan the Flames', who: 'Luke Leighfield', year: '2009', g: 'solo', spotify: false, cover: '/img/965d49324764412bbcbd91102710f1a9.jpg' },
       { title: 'Split EP', who: 'Luke Leighfield & Sam Isaac', year: '2007', g: 'split', spotify: false, cover: '/img/6063845f76964967377aa9f78260eea9.jpg' },
       { title: 'Garde Ta Foy, Garde Ta Foy', who: 'Luke Leighfield', year: '2006', g: 'solo', spotify: false, cover: '/img/a29610a539f3b15e14f1187eed26401e.jpg' },
@@ -117,7 +117,7 @@ const __b = new Component(); __b.state = { mSel: 'bits' }; const vb = __b.render
             <h2 class="rtitle" style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">{r.title}</h2>
             <div style="display: flex; gap: 10px">
               <a href={bandcamp(r)} aria-label={`${r.title} on Bandcamp`} title="Bandcamp" style={`display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; border: 3px solid ${v.ink}; box-sizing: border-box`}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="display: block"><path d="M0 18.75l7.44-13.5H24l-7.44 13.5H0z" fill="currentColor"></path></svg></a>
-              {(r.spotify) && (<Fragment><a href={`https://open.spotify.com/search/${encodeURIComponent(r.title + ' ' + r.who)}`} aria-label={`${r.title} on Spotify`} title="Spotify" style={`display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; border: 3px solid ${v.ink}; box-sizing: border-box`}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="display: block"><circle cx="12" cy="12" r="12" fill="currentColor"></circle><path d="M6.2 9.3c3.9-1.1 8.4-.8 11.6 1.1M6.8 12.6c3.3-.9 6.9-.6 9.6 1M7.4 15.6c2.6-.7 5.3-.5 7.4.8" fill="none" stroke={v.c2} stroke-width="1.7" stroke-linecap="round"></path></svg></a></Fragment>)}
+              {(r.spotify) && (<Fragment><a href={r.spotify} aria-label={`${r.title} on Spotify`} title="Spotify" style={`display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; border: 3px solid ${v.ink}; box-sizing: border-box`}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="display: block"><circle cx="12" cy="12" r="12" fill="currentColor"></circle><path d="M6.2 9.3c3.9-1.1 8.4-.8 11.6 1.1M6.8 12.6c3.3-.9 6.9-.6 9.6 1M7.4 15.6c2.6-.7 5.3-.5 7.4.8" fill="none" stroke={v.c2} stroke-width="1.7" stroke-linecap="round"></path></svg></a></Fragment>)}
             </div>
           </article>
         </Fragment>))}
