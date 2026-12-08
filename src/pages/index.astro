@@ -1,0 +1,249 @@
+---
+import Base from '../layouts/Base.astro';
+import booksData from '../data/books.json';
+import '../styles/index.css';
+const __IMG = {"000ae2b123ce6545c8e71953ed7a16af": "/img/000ae2b123ce6545c8e71953ed7a16af.jpg", "0059aa253402bbcddcad470f6c2be9f8": "/img/0059aa253402bbcddcad470f6c2be9f8.jpg", "007e2db73b4a125b83181c137024fbd7": "/img/007e2db73b4a125b83181c137024fbd7.jpg", "00a4a003b01112183aa1d4f53239c246": "/img/00a4a003b01112183aa1d4f53239c246.jpg", "0369df4823f070263dc079e6180d6b1c": "/img/0369df4823f070263dc079e6180d6b1c.jpg", "04205c8f29857864a8961cd66c2ff1d4": "/img/04205c8f29857864a8961cd66c2ff1d4.jpg", "08e07481748731bc56ecd27070d89f12": "/img/08e07481748731bc56ecd27070d89f12.jpg", "0b01f3df3622bde750845570082943c6": "/img/0b01f3df3622bde750845570082943c6.jpg", "0b997ea897cad6aacbdf08a2c4a66981": "/img/0b997ea897cad6aacbdf08a2c4a66981.jpg", "0c23be06f8a7a386d7b1e065092f505e": "/img/0c23be06f8a7a386d7b1e065092f505e.jpg", "0e9b4aa39ecc06d367d67d8a9e22aa1c": "/img/0e9b4aa39ecc06d367d67d8a9e22aa1c.jpg", "0f2818cec80f628b5aa4e34de3fbf6dd": "/img/0f2818cec80f628b5aa4e34de3fbf6dd.jpg", "0f633b4f64a6608d41dbfa7e81c703a8": "/img/0f633b4f64a6608d41dbfa7e81c703a8.jpg", "11245bf33ab848e2cc0295406f9801c8": "/img/11245bf33ab848e2cc0295406f9801c8.jpg", "127592b85bec7a9d0995785a459e0cfd": "/img/127592b85bec7a9d0995785a459e0cfd.jpg", "13e300778dbd0634630a1cf4a8bbb384": "/img/13e300778dbd0634630a1cf4a8bbb384.jpg", "15ab62de7be13e571df8e37ee6b01b55": "/img/15ab62de7be13e571df8e37ee6b01b55.jpg", "171767508eb72aa17c33e3644ece109e": "/img/171767508eb72aa17c33e3644ece109e.jpg", "1796b9f69406eb5c2b85f438c1174030": "/img/1796b9f69406eb5c2b85f438c1174030.jpg", "1fb03bb9793586f185c7e85fe4d1b3e3": "/img/1fb03bb9793586f185c7e85fe4d1b3e3.jpg", "205e788dbe718de6b10eefd39e3888d3": "/img/205e788dbe718de6b10eefd39e3888d3.jpg", "237330453f99aa0a62c41e83718ee13c": "/img/237330453f99aa0a62c41e83718ee13c.jpg", "2697d14200e1742ffbc323dd185b911f": "/img/2697d14200e1742ffbc323dd185b911f.jpg", "26ba564d2af11a1d76df62b7e1c5d5e4": "/img/26ba564d2af11a1d76df62b7e1c5d5e4.jpg", "2938dcd20ec1e0409752282990b00c89": "/img/2938dcd20ec1e0409752282990b00c89.jpg", "2ac2e11622894fe7bb1beb7b16ff1073": "/img/2ac2e11622894fe7bb1beb7b16ff1073.svg", "2f2a7dc7e8264d82c3019120eaa17ba8": "/img/2f2a7dc7e8264d82c3019120eaa17ba8.jpg", "305387b70aa9e87de1f8bc22fbbc5e06": "/img/305387b70aa9e87de1f8bc22fbbc5e06.svg", "30d01ee3f51b686b5158cf285ba81c3e": "/img/30d01ee3f51b686b5158cf285ba81c3e.jpg", "320bd754dd2d5f3c002f58ca7408006b": "/img/320bd754dd2d5f3c002f58ca7408006b.jpg", "39c257702614fc68b49e53a4418c7a42": "/img/39c257702614fc68b49e53a4418c7a42.jpg", "3d28a8c616be76c7c964bc1cc72d3705": "/img/3d28a8c616be76c7c964bc1cc72d3705.jpg", "3eaa2df8e89d99e506b77ceab3fd09ab": "/img/3eaa2df8e89d99e506b77ceab3fd09ab.jpg", "3ec7f39df2ae9372d4c74c10ce4c5b87": "/img/3ec7f39df2ae9372d4c74c10ce4c5b87.jpg", "434484252576b5224ce447d749be651d": "/img/434484252576b5224ce447d749be651d.jpg", "469c5482583590bac8ffffba9b702625": "/img/469c5482583590bac8ffffba9b702625.jpg", "4cddac31a118ffa0bc91e0461de7eeb9": "/img/4cddac31a118ffa0bc91e0461de7eeb9.jpg", "4e946080dcd84a092597ca95e8d37788": "/img/4e946080dcd84a092597ca95e8d37788.jpg", "4ee31a7ec39c1ec0820d772bfdb5148a": "/img/4ee31a7ec39c1ec0820d772bfdb5148a.jpg", "4fb9d2741b752ab493dd89acad0e51ff": "/img/4fb9d2741b752ab493dd89acad0e51ff.jpg", "596468bddecfcd39f96dcd8f9b451077": "/img/596468bddecfcd39f96dcd8f9b451077.jpg", "5b68c6c3e39dd880ddefd18d699af1f9": "/img/5b68c6c3e39dd880ddefd18d699af1f9.jpg", "5c515914aa3b6e962f1205c30cf50ed6": "/img/5c515914aa3b6e962f1205c30cf50ed6.jpg", "5f26f0258f3576beaccfbba838d8ed21": "/img/5f26f0258f3576beaccfbba838d8ed21.jpg", "6063845f76964967377aa9f78260eea9": "/img/6063845f76964967377aa9f78260eea9.jpg", "621891521606e8b4cc8ffb4da33f05b1": "/img/621891521606e8b4cc8ffb4da33f05b1.jpg", "63f6c4096aeb7ccfae6b79da1b7b77d4": "/img/63f6c4096aeb7ccfae6b79da1b7b77d4.jpg", "6581e141bf82a65361604dd4746a7b7a": "/img/6581e141bf82a65361604dd4746a7b7a.jpg", "6700ef492650fe65bf17239842183823": "/img/6700ef492650fe65bf17239842183823.jpg", "6a7a3448c2007809665e01f8b9f39e07": "/img/6a7a3448c2007809665e01f8b9f39e07.jpg", "6b17b9643c9002999c617b3c7dfc299e": "/img/6b17b9643c9002999c617b3c7dfc299e.jpg", "6c8289e63f2c7ad82912e59e11ad36ad": "/img/6c8289e63f2c7ad82912e59e11ad36ad.jpg", "6ce3da875f4f29cabda2cd27eef6607d": "/img/6ce3da875f4f29cabda2cd27eef6607d.jpg", "6d467406cbaf7f9466fcbca82d265516": "/img/6d467406cbaf7f9466fcbca82d265516.jpg", "6e29f8c7665609b135ca359b79787740": "/img/6e29f8c7665609b135ca359b79787740.jpg", "6ee4948c2295dcb5317398fdd3a74bdb": "/img/6ee4948c2295dcb5317398fdd3a74bdb.jpg", "6f19070aeabd962cc242a629861f772a": "/img/6f19070aeabd962cc242a629861f772a.jpg", "6f7053b1ebaa72a1c7eb4fc4110de4bf": "/img/6f7053b1ebaa72a1c7eb4fc4110de4bf.jpg", "708242a0f69a733947d2944364376487": "/img/708242a0f69a733947d2944364376487.jpg", "72a783135e0afb21834b33d464bc2e35": "/img/72a783135e0afb21834b33d464bc2e35.jpg", "73b8314564e844bfd35ef337db9a7f4c": "/img/73b8314564e844bfd35ef337db9a7f4c.jpg", "74d7c8c5b6fbdd47b12981b58ab4bde4": "/img/74d7c8c5b6fbdd47b12981b58ab4bde4.jpg", "773e8179b95d539eecf83d98b65af964": "/img/773e8179b95d539eecf83d98b65af964.jpg", "780b0f17f44966ac3e1a51ca788b1071": "/img/780b0f17f44966ac3e1a51ca788b1071.jpg", "7863240bce57fc84e365c5ebe2d30710": "/img/7863240bce57fc84e365c5ebe2d30710.jpg", "792a1bea00f071d346e66235f0987e8c": "/img/792a1bea00f071d346e66235f0987e8c.jpg", "7980fcaac6b75acfc5ade1311c62a91e": "/img/7980fcaac6b75acfc5ade1311c62a91e.jpg", "7be658cc7d19ca1e96f43da0f48bb7f3": "/img/7be658cc7d19ca1e96f43da0f48bb7f3.jpg", "7c69b3e5a2d3526bda104e39906caf1e": "/img/7c69b3e5a2d3526bda104e39906caf1e.jpg", "7d8c773bec2ae23fbd4edfb1ae048d8e": "/img/7d8c773bec2ae23fbd4edfb1ae048d8e.jpg", "80cb14df9bdb6ddb8c12af1a0b957801": "/img/80cb14df9bdb6ddb8c12af1a0b957801.jpg", "82599d79ee09599a1b06f98701da8bcd": "/img/82599d79ee09599a1b06f98701da8bcd.jpg", "84373a77537f13be759466709a597010": "/img/84373a77537f13be759466709a597010.jpg", "85620c82dc72944343918105af02f679": "/img/85620c82dc72944343918105af02f679.jpg", "87f26ba294dc3e40c60c348657c5d1a7": "/img/87f26ba294dc3e40c60c348657c5d1a7.jpg", "8893a18cd349adb962efc0ce75cccd9d": "/img/8893a18cd349adb962efc0ce75cccd9d.jpg", "88c48986f22912543890bf5578462526": "/img/88c48986f22912543890bf5578462526.jpg", "8e4e83f9b8e81632a2d799f40be0cfa7": "/img/8e4e83f9b8e81632a2d799f40be0cfa7.jpg", "90d5d92c277d0ff3f223ed068e385eba": "/img/90d5d92c277d0ff3f223ed068e385eba.jpg", "94e9512a823646ec5ebca5b8ccfd3d4a": "/img/94e9512a823646ec5ebca5b8ccfd3d4a.jpg", "95ae25e39dce704ef86174ea7a7f38bf": "/img/95ae25e39dce704ef86174ea7a7f38bf.jpg", "965122d07472adbcd53eb74cfb4ff754": "/img/965122d07472adbcd53eb74cfb4ff754.jpg", "965d49324764412bbcbd91102710f1a9": "/img/965d49324764412bbcbd91102710f1a9.jpg", "98df46cd888a25b4429d035260c47d43": "/img/98df46cd888a25b4429d035260c47d43.jpg", "99355c30bc3c72c54cea5d398c0bd6e1": "/img/99355c30bc3c72c54cea5d398c0bd6e1.jpg", "9a53fed24170aea7a5405a68762d8093": "/img/9a53fed24170aea7a5405a68762d8093.jpg", "9ab80cfbd08f1ab181f00b26b99bf0a9": "/img/9ab80cfbd08f1ab181f00b26b99bf0a9.jpg", "9c1cbc33a9783ae5baf7c4f366a65d25": "/img/9c1cbc33a9783ae5baf7c4f366a65d25.jpg", "9c57a0f133b5d2d705f806dd992b9c91": "/img/9c57a0f133b5d2d705f806dd992b9c91.jpg", "9c851508bba0d550bc979ec102534f16": "/img/9c851508bba0d550bc979ec102534f16.jpg", "9cd1a6c0d91be15db0468df272f8d647": "/img/9cd1a6c0d91be15db0468df272f8d647.jpg", "9d3af4b3508cd5d86c2ea49c5e274b12": "/img/9d3af4b3508cd5d86c2ea49c5e274b12.jpg", "9d4fc4077c0c5a7243bffa7d4862c869": "/img/9d4fc4077c0c5a7243bffa7d4862c869.svg", "9f6353b52c9bfb5eadc1adc8e1c93ea3": "/img/9f6353b52c9bfb5eadc1adc8e1c93ea3.jpg", "a29610a539f3b15e14f1187eed26401e": "/img/a29610a539f3b15e14f1187eed26401e.jpg", "a399456c13cc9d53cf3dc434bad82229": "/img/a399456c13cc9d53cf3dc434bad82229.jpg", "a3ab1eb450982cfed727674fc2b22505": "/img/a3ab1eb450982cfed727674fc2b22505.jpg", "a3bf11de04af83188b4d0828262daea8": "/img/a3bf11de04af83188b4d0828262daea8.jpg", "a6a51192d18404faeb85c2acac018a95": "/img/a6a51192d18404faeb85c2acac018a95.jpg", "a810375631f90d560f09928bb2731afc": "/img/a810375631f90d560f09928bb2731afc.jpg", "a94bd7995ac043390cf0f8bc5baf7952": "/img/a94bd7995ac043390cf0f8bc5baf7952.jpg", "ab6e2738e81cd253fe4494bc296f3488": "/img/ab6e2738e81cd253fe4494bc296f3488.jpg", "b18b681d9feb268cca56be4f28470904": "/img/b18b681d9feb268cca56be4f28470904.jpg", "b2e8b64c37732c0e1b3ba78be2300543": "/img/b2e8b64c37732c0e1b3ba78be2300543.jpg", "b34f2f8fa540f80c178c4de959fa029b": "/img/b34f2f8fa540f80c178c4de959fa029b.jpg", "b4ffadef41a5ec9e06ac013186a0e56d": "/img/b4ffadef41a5ec9e06ac013186a0e56d.jpg", "b854f1cf9a924dbaeee496082f3f4946": "/img/b854f1cf9a924dbaeee496082f3f4946.jpg", "b90431f28c8d1693d1246ec882094120": "/img/b90431f28c8d1693d1246ec882094120.jpg", "b94d89e755bbff4984bfe95b86ff5673": "/img/b94d89e755bbff4984bfe95b86ff5673.jpg", "bddc91e709e5d657aced3f471d4b5371": "/img/bddc91e709e5d657aced3f471d4b5371.jpg", "bdfd9f12fbf8c7e0d80364040593a139": "/img/bdfd9f12fbf8c7e0d80364040593a139.jpg", "c18259212350762916f723816d38a2c9": "/img/c18259212350762916f723816d38a2c9.jpg", "c9d815cd978bdb91157162f65cd63e78": "/img/c9d815cd978bdb91157162f65cd63e78.jpg", "cabdfd57c8abd01ac4a3a3e4d244fad9": "/img/cabdfd57c8abd01ac4a3a3e4d244fad9.jpg", "cbb30386015c90ca493a91fc186c29a5": "/img/cbb30386015c90ca493a91fc186c29a5.jpg", "cc510f7059759146cef1cc0dd2bc4193": "/img/cc510f7059759146cef1cc0dd2bc4193.jpg", "cc69ccac2b1da73e86dc103ee7caf652": "/img/cc69ccac2b1da73e86dc103ee7caf652.jpg", "cf15f1c2637f88e122436c2324745efd": "/img/cf15f1c2637f88e122436c2324745efd.svg", "d05789f1baaedfd4432a61a95308720a": "/img/d05789f1baaedfd4432a61a95308720a.jpg", "d2bcb4fec4989098bc9e4c060fcf3345": "/img/d2bcb4fec4989098bc9e4c060fcf3345.jpg", "d2ce36601c9aef7ec0f6583ba0f81c40": "/img/d2ce36601c9aef7ec0f6583ba0f81c40.jpg", "d65b4ef824e3b9b92cc9fc831c7b9b83": "/img/d65b4ef824e3b9b92cc9fc831c7b9b83.jpg", "d84a4fcc3178078552648436bf5f1a59": "/img/d84a4fcc3178078552648436bf5f1a59.jpg", "e04559534917099ca703ebd5fe3a376d": "/img/e04559534917099ca703ebd5fe3a376d.jpg", "e06dbdbd9229f589f0b6d53a08c8c8f7": "/img/e06dbdbd9229f589f0b6d53a08c8c8f7.jpg", "e8167122165d9c68ef9bea2aa0253662": "/img/e8167122165d9c68ef9bea2aa0253662.jpg", "e89b26c39e602403c4aac95217f52222": "/img/e89b26c39e602403c4aac95217f52222.jpg", "e8e62a1ddb79c0497b175e9723ba12bb": "/img/e8e62a1ddb79c0497b175e9723ba12bb.jpg", "ebb6bf7418a0d17751aa7aa6f47e0427": "/img/ebb6bf7418a0d17751aa7aa6f47e0427.jpg", "f76e7a97823d8510228eb657ea52f6d1": "/img/f76e7a97823d8510228eb657ea52f6d1.jpg", "f8ad522162917b5ad6a8d3a7aa48eb15": "/img/f8ad522162917b5ad6a8d3a7aa48eb15.jpg", "f938b18216028efce24b69ab6991e00a": "/img/f938b18216028efce24b69ab6991e00a.jpg", "faaf9ccec9cf8c341f72f86a7e1c573b": "/img/faaf9ccec9cf8c341f72f86a7e1c573b.jpg", "fcc3252287a377b48e109d6ea5ea5e28": "/img/fcc3252287a377b48e109d6ea5ea5e28.jpg", "fe1c94c627d5aa4b5cfb82d8d47f453e": "/img/fe1c94c627d5aa4b5cfb82d8d47f453e.jpg", "3158011276013d83711bb27602b51c9d": "/img/3158011276013d83711bb27602b51c9d.svg"};
+const __img = (id) => __IMG[id] || ('/img/' + id);
+class DCLogic { constructor() { this.props = { palette: 'orange' }; this.state = null; } setState() {} }
+
+class Component extends DCLogic {
+  renderVals() {
+    const alt = (this.props.palette ?? 'orange') === 'alt';
+    const P = alt
+      ? { c1: '#FFFF00', c2: '#FFA3D8', c3: '#00D875', ink: '#18270F',
+          feet: '/_blob/562b82cb7467c11944a2c761451b98ff', face: '/_blob/5cdc478b10c31d0a9fd81ca5e4bdad3e', ll: '/_blob/1a6adc2240ebb528903157dee481fce7' }
+      : { c1: '#FFB753', c2: '#FFFF00', c3: '#0B76FE', ink: '#07004E',
+          feet: '/_blob/3d7e709ba90729316d35907ea0d66ae0', face: '/_blob/34a9a24c3bcfa9fd5565462f9dbb6300', ll: '/_blob/45f5c3a33fd982b35383afb69534e2d9' };
+    Object.assign(P, alt
+      ? { c1t2: '#FFFFB2', c1t: '#FFFF66', c1s: '#DCDF02', c2t2: '#FFE3F3', c2t: '#FFC8E8', c2s: '#DC90BA', c3t2: '#B2F3D6', c3t: '#66E8AC', c3s: '#04BD66', c3s2: '#089F54', inkt2: '#DCDFDB', inkt: '#979E93', inks: '#525D4B',
+          feet: '/_blob/b4f838f34c62428884d8001f6306e2b8', face: '/_blob/edf164940aa055a6e8308ba32db52807', ll: '/_blob/af3984441b9118cda5e084bb30ac05d8' }
+      : { c3: '#0D75FF', ink: '#06004F', c1t2: '#FFE9CB', c1t: '#FFD498', c1s: '#DA9C52', c2t2: '#FFFFB2', c2t: '#FFFF66', c2s: '#DAD90C', c3t2: '#B6D6FF', c3t: '#6EACFF', c3s: '#0C63E5', c3s2: '#0B50C7', inkt2: '#DAD9E5', inkt: '#8F8CB0', inks: '#44407B',
+          feet: '/img/3158011276013d83711bb27602b51c9d.svg', face: '/img/2ac2e11622894fe7bb1beb7b16ff1073.svg', ll: '/img/cf15f1c2637f88e122436c2324745efd.svg' });
+    return {
+      ...P,
+      releases: [
+        { title: 'Surround Yourself With Goodness', who: 'Doggy Heaven', year: '2026', cover: '/img/a94bd7995ac043390cf0f8bc5baf7952.jpg' },
+        { title: 'Give it Up', who: 'Try, Try, Try', year: '2019', cover: '/img/596468bddecfcd39f96dcd8f9b451077.jpg' },
+        { title: 'V', who: 'Luke Leighfield', year: '2015', cover: '/img/d2ce36601c9aef7ec0f6583ba0f81c40.jpg' }
+      ],
+      drawings: [['John','a3ab1eb450982cfed727674fc2b22505'],['Arun','780b0f17f44966ac3e1a51ca788b1071'],['Mark & Thunder','3ec7f39df2ae9372d4c74c10ce4c5b87'],['Luke','9c57a0f133b5d2d705f806dd992b9c91'],['Hyko','7d8c773bec2ae23fbd4edfb1ae048d8e'],['Joel & Yuri','2f2a7dc7e8264d82c3019120eaa17ba8']].map(([name, id]) => ({ name, src: __img(id) })),
+      projects: [
+        { name: 'Migration Facts ↗', what: 'Right wing fact checker · 2026', href: 'https://migrationfacts.uk/' },
+        { name: 'Noser', what: 'Startup musical · 2018–19', href: 'Projects.dc.html#noser' },
+        { name: 'Unfinished Business', what: 'Arts night · 2018', href: 'Projects.dc.html#unfinished-business' },
+        { name: 'Everyday Giver', what: 'App prototype · 2018', href: 'Projects.dc.html#everyday-giver' },
+        { name: 'Run for Your Life', what: 'Running magazine · 2018', href: 'Projects.dc.html#run-for-your-life' },
+        { name: 'Eis Life', what: 'Ice cream merch · 2016', href: 'Projects.dc.html#eis-life' }
+      ],
+      // Latest six from the Reading page. On the real site these come from the same book list, with covers.
+      books: booksData.slice(0, 6).map(([, title, author, isbn], i) => {
+        const looks = [[P.c1, P.ink], [P.ink, P.c2], [P.c3t2, P.ink], [P.c3, alt ? P.ink : '#FFFFFF'], [P.c1s, P.ink], ['#FFFFFF', P.ink]];
+        const [bg, fg] = looks[i % looks.length];
+        return { title, author, isbn, bg, fg };
+      }),
+      posts: [
+        { date: '18 Jan 2024', title: 'My favourite 50 things from 2023' },
+        { date: '30 May 2023', title: "Findings from a call with ManyPets' Head of Complaints" },
+        { date: '25 May 2023', title: 'Would you pay £2,692 a year to insure your dog? ManyPets thinks so.' }
+      ],
+      buttonLabel: this.state && this.state.done ? 'Thanks!' : 'Subscribe',
+      subscribe: (e) => { e.preventDefault(); this.setState({ done: true }); }
+    };
+  }
+}
+
+const __c = new Component(); __c.state = null;
+const v = __c.renderVals();
+---
+<Base title="Luke Leighfield">
+
+<div style={`font-family: 'Instrument Sans', system-ui, sans-serif; color: ${v.ink}; background: ${v.c1}; overflow-x: hidden; --rowh: ${v.c1}; --cardh: ${v.c1}`}>
+
+  <!-- HEADER + INTRO -->
+  <header class="hdr px" style={`position: relative; background: ${v.c1}; padding: 0 48px 160px; z-index: 2`}>
+    <div style="max-width: 1200px; margin: 0 auto; position: relative">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap">
+        <a href="/" class="feet" aria-label="Luke Leighfield home" style="display: block; width: 200px; flex-shrink: 0">
+          <img src={v.feet} alt="Luke Leighfield" style="width: 200px; display: block">
+        </a>
+        <nav aria-label="Main" class="nav" style="display: flex; flex-wrap: wrap; gap: 8px 28px; padding-top: 28px; font-size: 20px; font-weight: 500">
+          <a href="/music">Music</a>
+          <a href="/art">Art</a>
+          <a href="/writing">Writing</a>
+          <a href="/projects">Projects</a>
+          <a href="/reading">Reading</a>
+          <a href="#blog">Blog</a>
+          <a href="/shop">Shop</a>
+          <a href="#newsletter">Newsletter</a>
+          <a href="mailto:lukeleighfield@gmail.com" class="mailcta" style={`display: inline-flex; align-items: center; margin-top: -6px; height: 38px; padding: 0 16px; box-sizing: border-box; border-radius: 999px; background: ${v.ink}; color: ${v.c1t2}; font-size: 17px; font-weight: 600; text-decoration: none`}>Email me</a>
+        </nav>
+      </div>
+      <p class="intro" style="margin: 72px 0 0; max-width: 900px; font-size: 44px; line-height: 1.22; font-weight: 500; letter-spacing: -0.015em">Hi, I'm Luke. I make music, draw people (and dogs) and dream up side projects. I live in East London.</p>
+    </div>
+    <img class="face" src={v.face} alt="" aria-hidden="true" style="position: absolute; right: 7%; bottom: -110px; width: 210px">
+  </header>
+
+  <!-- MUSIC -->
+  <section class="band px" id="music" style={`background: ${v.c2}; padding: 120px 48px 104px`}>
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 64px">
+      <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
+        <h2 class="h2" style="margin: 0; font-size: 96px; line-height: 0.95; font-weight: 600; letter-spacing: -0.04em">Music</h2>
+        <p class="lede" style="margin: 0; font-size: 22px; line-height: 1.45; max-width: 420px">I've released six albums since 2006, both solo and with Doggy Heaven.</p>
+        <a href="/music" style="font-size: 20px; font-weight: 600">Have a listen →</a>
+      </div>
+      <div style="flex: 2 1 520px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px" class="g3">
+        {(v.releases || []).map((r) => (<Fragment>
+          <a href="/music" style="display: flex; flex-direction: column; gap: 10px">
+            {(r.cover) && (<Fragment>
+              <img class="tile" src={r.cover} alt={`${r.title} cover`} style={`display: block; width: 100%; aspect-ratio: 1; object-fit: cover; box-sizing: border-box; border-radius: 24px; border: 3px solid ${v.ink}`}>
+            </Fragment>)}
+            {(r.noCover) && (<Fragment>
+              <div class="tile" style={`aspect-ratio: 1; border-radius: 24px; border: 3px solid ${v.ink}; background: ${v.c1t2}; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500`}>Cover art</div>
+            </Fragment>)}
+            <div style="font-size: 18px; font-weight: 600; line-height: 1.25">{r.title}</div>
+            <div style={`font-size: 16px; margin-top: -6px; color: ${v.inks}`}>{r.who} · {r.year}</div>
+          </a>
+        </Fragment>))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ART -->
+  <section class="band px" id="art" style={`background: ${v.c3}; padding: 104px 48px`}>
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 64px">
+      <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
+        <h2 class="h2" style="margin: 0; font-size: 96px; line-height: 0.95; font-weight: 600; letter-spacing: -0.04em">Art</h2>
+        <p class="lede" style="margin: 0; font-size: 22px; line-height: 1.45; max-width: 420px; font-weight: 500">I draw people and pets on my iPad. Commissions welcome!</p>
+        <a href="/art" style="font-size: 20px; font-weight: 600">Take a look →</a>
+        <a href="https://blighfield.com" class="card" style={`margin-top: 24px; display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; border-radius: 24px; border: 3px solid ${v.ink}; max-width: 380px; background: ${v.c1t2}; --cardh: ${v.c1t}`}>
+          <span style="font-size: 20px; font-weight: 700">The Blighfield Collection ↗</span>
+          <span style="font-size: 17px; font-weight: 500">See art I've collected at blighfield.com</span>
+        </a>
+      </div>
+      <div style="flex: 2 1 520px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px" class="g3">
+        {(v.drawings || []).map((d) => (<Fragment>
+          <a href="/art" style="display: block"><img class="tile" src={d.src} alt={`Drawing of ${d.name}`} style={`display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; box-sizing: border-box; border-radius: 24px; border: 3px solid ${v.ink}`}></a>
+        </Fragment>))}
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section class="band px" id="writing" style={`background: ${v.ink}; color: ${v.c1t2}; padding: 104px 48px`}>
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px">
+      <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
+        <h2 class="h2" style="margin: 0; font-size: 96px; line-height: 0.95; font-weight: 600; letter-spacing: -0.04em">Writing</h2>
+        <p class="lede" style="margin: 0; font-size: 22px; line-height: 1.45; max-width: 440px">I'm a freelance writer. For 14 years, I've helped companies like Monzo, Google and Volvo explain what they do and why people should care.</p>
+        <a href="/writing" style={`font-size: 20px; font-weight: 600; color: ${v.c1}`}>See my writing work →</a>
+      </div>
+      <figure style="flex: 2 1 520px; margin: 0; display: flex; flex-direction: column; gap: 10px">
+        <img class="tile" src="/img/85620c82dc72944343918105af02f679.jpg" alt="Luke smiling against a mustard-yellow wall, in a denim jacket and white T-shirt" style={`display: block; width: 100%; box-sizing: border-box; border-radius: 24px; border: 3px solid ${v.c1t2}`}>
+        <figcaption style={`font-size: 16px; color: ${v.inkt}`}>Photo by <a href="https://tomalprice.com" style="text-decoration: underline; text-underline-offset: 3px">Tom Price</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- MISC -->
+  <section class="band px" id="misc" style={`background: ${v.c1t}; padding: 104px 48px`}>
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 64px">
+      <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
+        <h2 class="h2" style="margin: 0; font-size: 96px; line-height: 0.95; font-weight: 600; letter-spacing: -0.04em">Projects</h2>
+        <p class="lede" style="margin: 0; font-size: 22px; line-height: 1.45; max-width: 420px">A musical, a magazine, and other things I've made with friends.</p>
+        <a href="/projects" style="font-size: 20px; font-weight: 600">See all projects →</a>
+      </div>
+      <ul style={`flex: 2 1 520px; list-style: none; margin: 0; padding: 0; border-top: 3px solid ${v.ink}`}>
+        {(v.projects || []).map((p) => (<Fragment>
+          <li style={`border-bottom: 3px solid ${v.ink}`}>
+            <a href={p.href} class="row" style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 22px 4px">
+              <span class="rowname" style="font-size: 32px; font-weight: 600; letter-spacing: -0.02em">{p.name}</span>
+              <span style={`font-size: 18px; text-align: right; color: ${v.inks}`}>{p.what}</span>
+            </a>
+          </li>
+        </Fragment>))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- READING -->
+  <section class="band px" id="reading" style={`background: ${v.c2}; padding: 104px 48px`}>
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 64px">
+      <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
+        <h2 class="h2" style="margin: 0; font-size: 96px; line-height: 0.95; font-weight: 600; letter-spacing: -0.04em">Reading</h2>
+        <p class="lede" style="margin: 0; font-size: 22px; line-height: 1.45; max-width: 420px">Sure, I can read books.</p>
+        <a href="/reading" style="font-size: 20px; font-weight: 600">See all books →</a>
+      </div>
+      <ul class="g6" style="flex: 2 1 520px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; align-content: start">
+        {(v.books || []).map((b) => (<Fragment>
+          <li>
+            <a href="/reading" class="tile" title={`${b.title} by ${b.author}`} style={`position: relative; aspect-ratio: 2 / 3; border-radius: 12px; border: 3px solid ${v.ink}; background: ${b.bg}; color: ${b.fg}; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; box-shadow: 5px 5px 0 ${v.ink}; box-sizing: border-box`}><img class="cover" src={b.isbn ? `https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false` : ''} alt="" loading="lazy" onerror="this.remove()">
+              <span style="padding: 12px 10px 0; font-size: 15px; line-height: 1.12; font-weight: 700; overflow-wrap: anywhere">{b.title}</span>
+              <span style="padding: 0 10px 10px; font-size: 11px; line-height: 1.2; font-weight: 600; opacity: .85">{b.author}</span>
+            </a>
+          </li>
+        </Fragment>))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="band px" id="blog" style={`background: ${v.c3}; padding: 104px 48px`}>
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 64px">
+      <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
+        <h2 class="h2" style="margin: 0; font-size: 96px; line-height: 0.95; font-weight: 600; letter-spacing: -0.04em">Blog</h2>
+        <p class="lede" style="margin: 0; font-size: 22px; line-height: 1.45; max-width: 420px">Year-end favourites, notes on work and life, and other assorted bits.</p>
+        <a href="#blog" style="font-size: 20px; font-weight: 600">Read some stuff →</a>
+      </div>
+      <ul style="flex: 2 1 520px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+        {(v.posts || []).map((post) => (<Fragment>
+          <li>
+            <a href="#blog" class="card" style={`display: flex; flex-direction: column; gap: 8px; padding: 24px 28px; border-radius: 24px; background: ${v.c2t2}; border: 3px solid ${v.ink}; --cardh: ${v.c1t}`}>
+              <span style={`font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: ${v.inks}`}>{post.date}</span>
+              <span class="ptitle" style="font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em">{post.title}</span>
+            </a>
+          </li>
+        </Fragment>))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="band px" id="newsletter" style={`background: ${v.c1t}; padding: 104px 48px`}>
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center">
+      <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px">
+        <h2 class="h2" style="margin: 0; font-size: 96px; line-height: 0.95; font-weight: 600; letter-spacing: -0.04em">Ten Things</h2>
+        <p class="lede" style="margin: 0; font-size: 22px; line-height: 1.45; max-width: 460px; font-weight: 500">Ten things I've been enjoying, straight to your inbox. Every few weeks.</p>
+      </div>
+      <form style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 12px" action="https://lukeleighfield.substack.com/subscribe" method="get" target="_blank">
+        <label for="email" style="font-size: 18px; font-weight: 600">Email address</label>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <input id="email" name="email" type="email" required placeholder="you@example.com" style={`flex: 1 1 260px; min-width: 0; height: 64px; box-sizing: border-box; padding: 0 24px; border-radius: 999px; border: 3px solid ${v.ink}; background: ${v.c1t2}; color: ${v.ink}; font: 500 20px 'Instrument Sans', system-ui, sans-serif`}>
+          <button type="submit" style={`height: 64px; padding: 0 36px; border-radius: 999px; border: 3px solid ${v.ink}; background: ${v.ink}; color: ${v.c1}; font: 600 20px 'Instrument Sans', system-ui, sans-serif; cursor: pointer`}>Subscribe</button>
+        </div>
+        <span style="font-size: 16px; font-weight: 500">Free, via Substack. Unsubscribe whenever.</span>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="px" style={`background: ${v.ink}; color: ${v.c1}; padding: 72px 48px 56px`}>
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px">
+      <img src={v.ll} alt="LL" style="width: 150px; display: block">
+      <div style="display: flex; flex-wrap: wrap; gap: 48px; font-size: 18px; line-height: 1.9">
+        <nav aria-label="Footer" style="display: flex; flex-direction: column">
+          <a href="/music">Music</a><a href="/art">Art</a><a href="/writing">Writing</a><a href="/projects">Projects</a><a href="/reading">Reading</a><a href="#blog">Blog</a><a href="/shop">Shop</a><a href="#newsletter">Newsletter</a>
+        </nav>
+        <nav aria-label="Elsewhere" style="display: flex; flex-direction: column">
+          <a href="https://blighfield.com">The Blighfield Collection ↗</a>
+          <a href="https://doggyheaven.fyi">Doggy Heaven ↗</a><a href="https://instagram.com/lukeleighfield">Instagram ↗</a><a href="https://open.spotify.com/playlist/4B4KCOIXKBUwEPKaslh34U">Listening ↗</a><a href="https://www.strava.com/athletes/9762622">Running ↗</a>
+        </nav>
+        <div style="display: flex; flex-direction: column">
+          <a href="mailto:lukeleighfield@gmail.com" style="text-decoration: underline; text-underline-offset: 4px">lukeleighfield@gmail.com</a>
+          <span style={`color: ${v.inkt}`}>© 2027 Luke Leighfield</span>
+          <span style={`color: ${v.inkt}; font-size: 15px; line-height: 1.5; max-width: 300px`}>Furry illustrations and design guidance by <a href="https://benjameswood.com" style="text-decoration: underline; text-underline-offset: 3px">Ben Wood</a></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</Base>

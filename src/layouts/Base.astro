@@ -1,0 +1,23 @@
+---
+const { title = 'Luke Leighfield', description = 'Luke Leighfield writes music, draws people (and dogs) and dreams up side projects.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="icon" type="image/svg+xml" href="/img/cf15f1c2637f88e122436c2324745efd.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style is:global>
+[hidden]{display:none!important}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<slot />
+</body>
+</html>
