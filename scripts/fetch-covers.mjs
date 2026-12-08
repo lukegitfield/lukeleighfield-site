@@ -26,7 +26,14 @@ async function getImage(url) {
   } catch { return null; }
 }
 async function getJSON(url) {
-  try { const r = await fetch(url); return r.ok ? await r.json() : null; } catch { return null; }
+  for (let i = 0; i < 4; i++) {
+    try {
+      const r = await fetch(url);
+      if (r.status === 429 || r.status >= 500) { await sleep(5000 * (i + 1)); continue; }
+      return r.ok ? await r.json() : null;
+    } catch { await sleep(2000); }
+  }
+  return null;
 }
 const gbThumb = (item) => {
   const l = item && item.volumeInfo && item.volumeInfo.imageLinks;
@@ -42,17 +49,17 @@ async function find(title, author, isbn) {
     const u = g && g.items && gbThumb(g.items[0]);
     if (u && (img = await getImage(u))) return img;
   }
+  const s = await getJSON(`https://openlibrary.org/search.json?title=${encodeURIComponent(title)}&author=${encodeURIComponent((author || '').split(/ & | et al\./)[0])}&limit=5&fields=cover_i`);
+  for (const d of (s && s.docs) || []) {
+    if (!d.cover_i) continue;
+    const img = await getImage(`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`);
+    if (img) return img;
+  }
   const q = `intitle:${encodeURIComponent(title)}` + (author ? `+inauthor:${encodeURIComponent(author.split(/ & | et al\./)[0])}` : '');
   const g = await getJSON(`https://www.googleapis.com/books/v1/volumes?q=${q}&maxResults=5`);
   for (const item of (g && g.items) || []) {
     const u = gbThumb(item); let img;
     if (u && (img = await getImage(u))) return img;
-  }
-  const s = await getJSON(`https://openlibrary.org/search.json?title=${encodeURIComponent(title)}&author=${encodeURIComponent(author || '')}&limit=5&fields=cover_i`);
-  for (const d of (s && s.docs) || []) {
-    if (!d.cover_i) continue;
-    const img = await getImage(`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`);
-    if (img) return img;
   }
   return null;
 }
