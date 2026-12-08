@@ -26,10 +26,10 @@ async function getImage(url) {
   } catch { return null; }
 }
 async function getJSON(url) {
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 2; i++) {
     try {
       const r = await fetch(url);
-      if (r.status === 429 || r.status >= 500) { await sleep(5000 * (i + 1)); continue; }
+      if (r.status === 429 || r.status >= 500) { await sleep(3000); continue; }
       return r.ok ? await r.json() : null;
     } catch { await sleep(2000); }
   }
@@ -41,24 +41,40 @@ const gbThumb = (item) => {
   return u ? u.replace('http://', 'https://').replace('&edge=curl', '') : null;
 };
 
+const isbn10 = (isbn) => {
+  if (!isbn) return null;
+  if (isbn.length === 10) return isbn;
+  if (isbn.length !== 13 || !isbn.startsWith('978')) return null;
+  const core = isbn.slice(3, 12); let sum = 0;
+  for (let i = 0; i < 9; i++) sum += (10 - i) * Number(core[i]);
+  const c = (11 - (sum % 11)) % 11;
+  return core + (c === 10 ? 'X' : String(c));
+};
+const firstAuthor = (a) => (a || '').split(/ & | et al\./)[0];
+
 async function find(title, author, isbn) {
+  let img;
   if (isbn) {
-    let img = await getImage(`https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg?default=false`);
-    if (img) return img;
-    const g = await getJSON(`https://www.googleapis.com/books/v1/volumes?q=isbn:${isbn}`);
-    const u = g && g.items && gbThumb(g.items[0]);
-    if (u && (img = await getImage(u))) return img;
+    if ((img = await getImage(`https://covers.openlibrary.org/b/isbn/${isbn}-L.jpg?default=false`))) return img;
+    const i10 = isbn10(isbn);
+    if (i10 && (img = await getImage(`https://images-na.ssl-images-amazon.com/images/P/${i10}.01.LZZZZZZZ.jpg`))) return img;
   }
-  const s = await getJSON(`https://openlibrary.org/search.json?title=${encodeURIComponent(title)}&author=${encodeURIComponent((author || '').split(/ & | et al\./)[0])}&limit=5&fields=cover_i`);
+  const s = await getJSON(`https://openlibrary.org/search.json?title=${encodeURIComponent(title)}&author=${encodeURIComponent(firstAuthor(author))}&limit=5&fields=cover_i,isbn`);
   for (const d of (s && s.docs) || []) {
-    if (!d.cover_i) continue;
-    const img = await getImage(`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`);
-    if (img) return img;
+    if (d.cover_i && (img = await getImage(`https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg`))) return img;
   }
-  const q = `intitle:${encodeURIComponent(title)}` + (author ? `+inauthor:${encodeURIComponent(author.split(/ & | et al\./)[0])}` : '');
-  const g = await getJSON(`https://www.googleapis.com/books/v1/volumes?q=${q}&maxResults=5`);
+  for (const media of ['ebook', 'audiobook']) {
+    const a = await getJSON(`https://itunes.apple.com/search?media=${media}&limit=5&country=gb&term=${encodeURIComponent(title + ' ' + firstAuthor(author))}`);
+    for (const r of (a && a.results) || []) {
+      const name = (r.trackName || r.collectionName || '').toLowerCase();
+      const want = title.toLowerCase().split(/[:(]/)[0].trim();
+      const u = r.artworkUrl100;
+      if (u && name.includes(want.slice(0, 12)) && (img = await getImage(u.replace('100x100', '600x600')))) return img;
+    }
+  }
+  const g = await getJSON(`https://www.googleapis.com/books/v1/volumes?q=${isbn ? 'isbn:' + isbn : `intitle:${encodeURIComponent(title)}+inauthor:${encodeURIComponent(firstAuthor(author))}`}&maxResults=5`);
   for (const item of (g && g.items) || []) {
-    const u = gbThumb(item); let img;
+    const u = gbThumb(item);
     if (u && (img = await getImage(u))) return img;
   }
   return null;
