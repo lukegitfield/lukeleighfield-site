@@ -14,7 +14,8 @@ const { title = 'Luke Leighfield', description = 'Luke Leighfield writes music, 
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style is:global>
 [hidden]{display:none!important}
-.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.tile:has(> img.cover) > span{visibility:hidden}
 </style>
 </head>
 <body>
