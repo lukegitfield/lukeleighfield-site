@@ -1,0 +1,22 @@
+name: Fetch book covers
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/data/books.json', 'scripts/fetch-covers.mjs']
+permissions:
+  contents: write
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/fetch-covers.mjs
+      - name: Save new covers
+        run: |
+          git config user.name "cover-bot"
+          git config user.email "cover-bot@users.noreply.github.com"
+          git add public/covers src/data/covers.json
+          git diff --cached --quiet || (git commit -m "Add book covers" && git push)
