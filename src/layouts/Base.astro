@@ -20,5 +20,31 @@ const { title = 'Luke Leighfield', description = 'Luke Leighfield writes music, 
 </head>
 <body>
 <slot />
+<div id="cookies" hidden role="region" aria-label="Cookie choice" style="position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; max-width: 560px; margin: 0 auto; box-sizing: border-box; padding: 18px 20px; border-radius: 20px; background: #06004F; color: #FFE9CB; font-family: 'Instrument Sans', system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; box-shadow: 5px 5px 0 #FFB753">
+  <p style="margin: 0; flex: 1 1 260px; font-size: 16px; line-height: 1.4">Mind if I use Google Analytics cookies to see which pages people read?</p>
+  <div style="display: flex; gap: 8px">
+    <button type="button" data-consent="no" style="height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #FFE9CB; background: transparent; color: #FFE9CB; font: 600 15px 'Instrument Sans', system-ui, sans-serif; cursor: pointer">No thanks</button>
+    <button type="button" data-consent="yes" style="height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #FFB753; color: #06004F; font: 600 15px 'Instrument Sans', system-ui, sans-serif; cursor: pointer">That's fine</button>
+  </div>
+</div>
+<script is:inline>
+(function () {
+  var ID = 'G-NP8L2BG1Q0', KEY = 'll-analytics';
+  function load() {
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', ID);
+  }
+  var choice = null; try { choice = localStorage.getItem(KEY); } catch (e) {}
+  if (choice === 'yes') { load(); return; }
+  if (choice === 'no') return;
+  var box = document.getElementById('cookies'); box.hidden = false;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-consent]'); if (!b) return;
+    var v = b.getAttribute('data-consent'); try { localStorage.setItem(KEY, v); } catch (e) {}
+    box.hidden = true; if (v === 'yes') load();
+  });
+})();
+</script>
 </body>
 </html>
