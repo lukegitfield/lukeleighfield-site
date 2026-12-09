@@ -4,3 +4,86 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Old blog addresses (merged or removed posts)
+[[redirects]]
+  from = "/blog/manypets-2"
+  to = "/blog/manypets"
+  status = 301
+
+[[redirects]]
+  from = "/blog/dumbphone-2"
+  to = "/blog/dumbphone"
+  status = 301
+
+[[redirects]]
+  from = "/blog/2020-routine"
+  to = "/blog"
+  status = 301
+
+[[redirects]]
+  from = "/blog/screen-jan-2020"
+  to = "/blog"
+  status = 301
+
+# Old Squarespace pages linked from blog posts
+[[redirects]]
+  from = "/ten-things"
+  to = "https://lukeleighfield.substack.com"
+  status = 302
+
+[[redirects]]
+  from = "/noser"
+  to = "/projects#noser"
+  status = 301
+
+[[redirects]]
+  from = "/unfinished-business"
+  to = "/projects#unfinished-business"
+  status = 301
+
+[[redirects]]
+  from = "/52-songs"
+  to = "/music"
+  status = 301
+
+[[redirects]]
+  from = "/misc"
+  to = "/projects"
+  status = 301
+
+[[redirects]]
+  from = "/copy"
+  to = "/writing"
+  status = 301
+
+[[redirects]]
+  from = "/portfolio"
+  to = "/writing"
+  status = 301
+
+[[redirects]]
+  from = "/boords"
+  to = "/writing"
+  status = 301
+
+[[redirects]]
+  from = "/finimize"
+  to = "/writing"
+  status = 301
+
+[[redirects]]
+  from = "/stack-overflow"
+  to = "/writing"
+  status = 301
+
+[[redirects]]
+  from = "/volvo"
+  to = "/writing"
+  status = 301
+
+[[redirects]]
+  from = "/wonderbly"
+  to = "/writing"
+  status = 301
+

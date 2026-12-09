@@ -1,0 +1,7 @@
+{
+  "exclude": ["/blog/2020-routine", "/blog/screen-jan-2020"],
+  "merged": {
+    "/blog/manypets": {"file": "blog-src/manypets.md", "absorbs": ["/blog/manypets-2"]},
+    "/blog/dumbphone": {"file": "blog-src/dumbphone.md", "absorbs": ["/blog/dumbphone-2"]}
+  }
+}

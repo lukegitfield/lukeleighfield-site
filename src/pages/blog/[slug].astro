@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import TopNav from '../../components/TopNav.astro';
+import Footer from '../../components/Footer.astro';
+import { P as v, fmtDate } from '../../components/palette.js';
+import posts from '../../data/posts.json';
+import '../../styles/blog.css';
+
+export function getStaticPaths() {
+  return posts.map((post, i) => ({ params: { slug: post.slug }, props: { i } }));
+}
+const { i } = Astro.props;
+const post = posts[i];
+// Three nearby posts: the next newer and older ones, then the next older again
+const near = [posts[i - 1], posts[i + 1], posts[i + 2] || posts[i - 2]].filter(Boolean).slice(0, 3);
+const meta = [fmtDate(post.date, true), post.note].filter(Boolean).join(' · ');
+const vars = `--ink: ${v.ink}; --inks: ${v.inks}; --c2t2: ${v.c2t2}`;
+---
+<Base title={`${post.title} — Luke Leighfield`} description={post.excerpt}>
+<div style={`font-family: 'Instrument Sans', system-ui, sans-serif; color: ${v.ink}; background: ${v.c3}; overflow-x: hidden; ${vars}`}>
+
+  <header class="px" style={`background: ${v.c1}; padding: 0 48px 64px`}>
+    <div style="max-width: 1200px; margin: 0 auto">
+      <TopNav current="Blog" />
+      <div style="max-width: 860px; margin: 0 auto">
+        <a href="/blog" style="display: inline-block; margin-top: 56px; font-size: 18px; font-weight: 600">← All posts</a>
+        <h1 class="h1" style="margin: 20px 0 0; font-size: 96px; line-height: 0.95; font-weight: 600; letter-spacing: -0.045em; overflow-wrap: break-word">{post.title}</h1>
+        {post.subtitle && <p class="lede" style="margin: 24px 0 0; font-size: 26px; line-height: 1.4; font-weight: 500">{post.subtitle}</p>}
+        <p style="margin: 20px 0 0; font-size: 17px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; opacity: .75">{meta}</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="band px" style="padding: 72px 48px 104px">
+    <article class="art" style={`max-width: 860px; margin: 0 auto; box-sizing: border-box; padding: 56px 70px 72px; border-radius: 32px; background: #FFFFFF; border: 3px solid ${v.ink}; box-shadow: 8px 8px 0 ${v.ink}`}>
+      {post.hero && <img class="hero" src={post.hero} alt="" style={`display: block; width: 100%; max-height: 640px; object-fit: cover; box-sizing: border-box; border-radius: 24px; border: 3px solid ${v.ink}`}>}
+      <div class="prose" style={post.hero ? '' : 'margin-top: 0'} set:html={post.html}></div>
+    </article>
+  </main>
+
+  <section class="band px" style={`background: ${v.c1t}; padding: 88px 48px; border-top: 3px solid ${v.ink}`}>
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+      <h2 style="margin: 0; font-size: 56px; line-height: 1; font-weight: 600; letter-spacing: -0.04em">More from the blog</h2>
+      <div class="more" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+        {near.map((p) => (
+          <a href={`/blog/${p.slug}`} class="card" style={`display: flex; flex-direction: column; gap: 8px; padding: 24px 28px; border-radius: 24px; background: ${v.c1t2}; border: 3px solid ${v.ink}; --cardh: #FFFFFF`}>
+            <span style={`font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: ${v.inks}`}>{fmtDate(p.date)}</span>
+            <span style="font-size: 24px; line-height: 1.2; font-weight: 600">{p.title}</span>
+          </a>
+        ))}
+      </div>
+      <div style={`display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 12px; padding: 28px 32px; border-radius: 24px; background: ${v.ink}; color: ${v.c1t2}`}>
+        <p style="margin: 0; font-size: 22px; line-height: 1.4; font-weight: 600; max-width: 560px">Get new posts and Ten Things in your inbox.</p>
+        <a href="/#newsletter" style={`display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 28px; border-radius: 999px; background: ${v.c1}; color: ${v.ink}; font-size: 18px; font-weight: 600; text-decoration: none`}>Subscribe</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</div>
+</Base>

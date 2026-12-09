@@ -1,0 +1,17 @@
+---
+import { P as v } from './palette.js';
+const { current = '' } = Astro.props;
+const links = [['Music', '/music'], ['Art', '/art'], ['Writing', '/writing'], ['Projects', '/projects'], ['Reading', '/reading'], ['Blog', '/blog'], ['Shop', '/shop'], ['Newsletter', '/#newsletter']];
+const cur = 'text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px';
+---
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap">
+  <a href="/" class="feet" aria-label="Luke Leighfield home" style="display: block; width: 160px; flex-shrink: 0">
+    <img src={v.feet} alt="Luke Leighfield" style="width: 160px; display: block">
+  </a>
+  <nav aria-label="Main" class="nav" style="display: flex; flex-wrap: wrap; gap: 8px 28px; padding-top: 28px; font-size: 20px; font-weight: 500">
+    {links.map(([label, href]) => label === current
+      ? <a href={href} aria-current="page" style={cur}>{label}</a>
+      : <a href={href}>{label}</a>)}
+    <a href="mailto:lukeleighfield@gmail.com" class="mailcta" style={`display: inline-flex; align-items: center; margin-top: -6px; height: 38px; padding: 0 16px; box-sizing: border-box; border-radius: 999px; background: ${v.ink}; color: ${v.c1t2}; font-size: 17px; font-weight: 600; text-decoration: none`}>Email me</a>
+  </nav>
+</div>

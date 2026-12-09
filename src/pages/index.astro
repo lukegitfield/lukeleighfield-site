@@ -45,9 +45,9 @@ class Component extends DCLogic {
         return { title, author, cover: coverFor(title, author, isbn), fav: !!fav, bg, fg };
       }),
       posts: [
-        { date: '18 Jan 2024', title: 'My favourite 50 things from 2023' },
-        { date: '30 May 2023', title: "Findings from a call with ManyPets' Head of Complaints" },
-        { date: '25 May 2023', title: 'Would you pay £2,692 a year to insure your dog? ManyPets thinks so.' }
+        { slug: 'in-memory-of-hyko', date: '23 Oct 2025', title: 'In memory of Hyko' },
+        { slug: '2023', date: '18 Jan 2024', title: 'My favourite 50 things from 2023' },
+        { slug: '2022', date: '19 Jan 2023', title: 'My favourite 40 things from 2022' }
       ],
       buttonLabel: this.state && this.state.done ? 'Thanks!' : 'Subscribe',
       subscribe: (e) => { e.preventDefault(); this.setState({ done: true }); }
@@ -75,7 +75,7 @@ const v = __c.renderVals();
           <a href="/writing">Writing</a>
           <a href="/projects">Projects</a>
           <a href="/reading">Reading</a>
-          <a href="#blog">Blog</a>
+          <a href="/blog">Blog</a>
           <a href="/shop">Shop</a>
           <a href="#newsletter">Newsletter</a>
           <a href="mailto:lukeleighfield@gmail.com" class="mailcta" style={`display: inline-flex; align-items: center; margin-top: -6px; height: 38px; padding: 0 16px; box-sizing: border-box; border-radius: 999px; background: ${v.ink}; color: ${v.c1t2}; font-size: 17px; font-weight: 600; text-decoration: none`}>Email me</a>
@@ -194,12 +194,12 @@ const v = __c.renderVals();
       <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 20px">
         <h2 class="h2" style="margin: 0; font-size: 96px; line-height: 0.95; font-weight: 600; letter-spacing: -0.04em">Blog</h2>
         <p class="lede" style="margin: 0; font-size: 22px; line-height: 1.45; max-width: 420px">Year-end favourites, notes on work and life, and other assorted bits.</p>
-        <a href="#blog" style="font-size: 20px; font-weight: 600">Read some stuff →</a>
+        <a href="/blog" style="font-size: 20px; font-weight: 600">Read some stuff →</a>
       </div>
       <ul style="flex: 2 1 520px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
         {(v.posts || []).map((post) => (<Fragment>
           <li>
-            <a href="#blog" class="card" style={`display: flex; flex-direction: column; gap: 8px; padding: 24px 28px; border-radius: 24px; background: ${v.c2t2}; border: 3px solid ${v.ink}; --cardh: ${v.c1t}`}>
+            <a href={`/blog/${post.slug}`} class="card" style={`display: flex; flex-direction: column; gap: 8px; padding: 24px 28px; border-radius: 24px; background: ${v.c2t2}; border: 3px solid ${v.ink}; --cardh: ${v.c1t}`}>
               <span style={`font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: ${v.inks}`}>{post.date}</span>
               <span class="ptitle" style="font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em">{post.title}</span>
             </a>
@@ -233,7 +233,7 @@ const v = __c.renderVals();
       <img src={v.ll} alt="LL" style="width: 150px; display: block">
       <div style="display: flex; flex-wrap: wrap; gap: 48px; font-size: 18px; line-height: 1.9">
         <nav aria-label="Footer" style="display: flex; flex-direction: column">
-          <a href="/music">Music</a><a href="/art">Art</a><a href="/writing">Writing</a><a href="/projects">Projects</a><a href="/reading">Reading</a><a href="#blog">Blog</a><a href="/shop">Shop</a><a href="#newsletter">Newsletter</a>
+          <a href="/music">Music</a><a href="/art">Art</a><a href="/writing">Writing</a><a href="/projects">Projects</a><a href="/reading">Reading</a><a href="/blog">Blog</a><a href="/shop">Shop</a><a href="#newsletter">Newsletter</a>
         </nav>
         <nav aria-label="Elsewhere" style="display: flex; flex-direction: column">
           <a href="https://blighfield.com">The Blighfield Collection ↗</a>

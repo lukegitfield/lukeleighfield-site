@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import TopNav from '../../components/TopNav.astro';
+import Footer from '../../components/Footer.astro';
+import { P as v, fmtDate } from '../../components/palette.js';
+import posts from '../../data/posts.json';
+import '../../styles/blog.css';
+
+const years = [];
+posts.forEach((p) => {
+  const y = p.date.slice(0, 4);
+  let g = years[years.length - 1];
+  if (!g || g.year !== y) { g = { year: y, posts: [] }; years.push(g); }
+  g.posts.push(p);
+});
+const blockLooks = [v.c1t2, '#FFFFFF', v.c2t2];
+const cardLooks = ['#FFFFFF', v.c3t2, v.c1t2];
+---
+<Base title="Blog — Luke Leighfield" description="Year-end favourites, notes on work and life, and other assorted bits.">
+<div style={`font-family: 'Instrument Sans', system-ui, sans-serif; color: ${v.ink}; background: ${v.c3}; overflow-x: hidden`}>
+
+  <header class="px" style={`background: ${v.c1}; padding: 0 48px 72px`}>
+    <div style="max-width: 1200px; margin: 0 auto">
+      <TopNav current="Blog" />
+      <h1 class="h1 big" style="margin: 56px 0 0; font-size: 140px; line-height: 0.9; font-weight: 600; letter-spacing: -0.05em">Blog</h1>
+      <p class="lede" style="margin: 24px 0 0; max-width: 720px; font-size: 26px; line-height: 1.4; font-weight: 500">Year-end favourites, notes on work and life, and other assorted bits. {posts.length} posts since 2015.</p>
+    </div>
+  </header>
+
+  <main class="band px" style="padding: 72px 48px 104px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+      {years.map((g, gi) => (
+        <section class="yrblock" style={`padding: 28px 32px 36px; border-radius: 28px; border: 3px solid ${v.ink}; background: ${blockLooks[gi % 3]}; display: flex; flex-direction: column; gap: 24px`}>
+          <h2 class="yr" style="margin: 0; font-size: 64px; line-height: 1; font-weight: 600; letter-spacing: -0.04em">{g.year} <span style={`font-size: 20px; font-weight: 500; letter-spacing: 0; color: ${v.inks}`}>{g.posts.length} {g.posts.length === 1 ? 'post' : 'posts'}</span></h2>
+          <ul class="plist" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+            {g.posts.map((p) => (
+              <li style="display: flex">
+                <a href={`/blog/${p.slug}`} class="card" style={`flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 24px 28px; border-radius: 24px; background: ${cardLooks[gi % 3]}; border: 3px solid ${v.ink}; --cardh: ${v.c2t}`}>
+                  <span style={`font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: ${v.inks}`}>{fmtDate(p.date)}</span>
+                  <span style="font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em">{p.title}</span>
+                  <span style="font-size: 17px; line-height: 1.45">{p.excerpt}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </main>
+
+  <Footer />
+</div>
+</Base>

@@ -1,0 +1,22 @@
+---
+import { P as v } from './palette.js';
+---
+<footer class="px" style={`background: ${v.ink}; color: ${v.c1}; padding: 72px 48px 56px`}>
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px">
+    <img src={v.ll} alt="LL" style="width: 150px; display: block">
+    <div style="display: flex; flex-wrap: wrap; gap: 48px; font-size: 18px; line-height: 1.9">
+      <nav aria-label="Footer" style="display: flex; flex-direction: column">
+        <a href="/music">Music</a><a href="/art">Art</a><a href="/writing">Writing</a><a href="/projects">Projects</a><a href="/reading">Reading</a><a href="/blog">Blog</a><a href="/shop">Shop</a><a href="/#newsletter">Newsletter</a>
+      </nav>
+      <nav aria-label="Elsewhere" style="display: flex; flex-direction: column">
+        <a href="https://blighfield.com">The Blighfield Collection ↗</a>
+        <a href="https://doggyheaven.fyi">Doggy Heaven ↗</a><a href="https://instagram.com/lukeleighfield">Instagram ↗</a><a href="https://open.spotify.com/playlist/4B4KCOIXKBUwEPKaslh34U">Listening ↗</a><a href="https://www.strava.com/athletes/9762622">Running ↗</a>
+      </nav>
+      <div style="display: flex; flex-direction: column">
+        <a href="mailto:lukeleighfield@gmail.com" style="text-decoration: underline; text-underline-offset: 4px">lukeleighfield@gmail.com</a>
+        <span style={`color: ${v.inkt}`}>© 2027 Luke Leighfield</span>
+        <span style={`color: ${v.inkt}; font-size: 15px; line-height: 1.5; max-width: 300px`}>Furry illustrations and design guidance by <a href="https://benjameswood.com" style="text-decoration: underline; text-underline-offset: 3px">Ben Wood</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
