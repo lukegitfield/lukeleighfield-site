@@ -16,7 +16,7 @@ const near = [posts[i - 1], posts[i + 1], posts[i + 2] || posts[i - 2]].filter(B
 const meta = [fmtDate(post.date, true), post.note].filter(Boolean).join(' · ');
 const vars = `--ink: ${v.ink}; --inks: ${v.inks}; --c2t2: ${v.c2t2}`;
 ---
-<Base title={`${post.title} — Luke Leighfield`} description={post.excerpt}>
+<Base title={`${post.title} — Luke Leighfield`} description={post.excerpt} image={post.hero || undefined} type="article">
 <div style={`font-family: 'Instrument Sans', system-ui, sans-serif; color: ${v.ink}; background: ${v.c3}; overflow-x: hidden; ${vars}`}>
 
   <header class="px" style={`background: ${v.c1}; padding: 0 48px 64px`}>

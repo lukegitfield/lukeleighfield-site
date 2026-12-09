@@ -1,5 +1,9 @@
 ---
-const { title = 'Luke Leighfield', description = 'Luke Leighfield writes music, draws people (and dogs) and dreams up side projects.' } = Astro.props;
+const SITE = 'https://lukeleighfield.fyi';
+const { title = 'Luke Leighfield', description = "Hi, I'm Luke. I make music, draw people (and dogs) and dream up side projects. I live in East London.", image = '/share.jpg', type = 'website' } = Astro.props;
+const abs = (u) => (u && u.startsWith('/') ? SITE + u : u);
+const url = SITE + Astro.url.pathname;
+const img = abs(image);
 ---
 <!doctype html>
 <html lang="en">
@@ -8,6 +12,17 @@ const { title = 'Luke Leighfield', description = 'Luke Leighfield writes music, 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta property="og:site_name" content="Luke Leighfield">
+<meta property="og:type" content={type}>
+<meta property="og:url" content={url}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={img}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={img}>
 <link rel="icon" type="image/svg+xml" href="/img/cf15f1c2637f88e122436c2324745efd.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
