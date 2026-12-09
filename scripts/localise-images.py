@@ -1,7 +1,7 @@
 # Downloads every external blog image (Squarespace, Substack) into public/blog-img
 # and points src/data/posts.json at the local copies. Safe to re-run.
 import json, re, hashlib, io, os, urllib.request
-from PIL import Image
+from PIL import Image, ImageOps
 P = 'src/data/posts.json'; OUT = 'public/blog-img'
 os.makedirs(OUT, exist_ok=True)
 posts = json.load(open(P))
@@ -15,7 +15,7 @@ def local(url):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
             data = urllib.request.urlopen(req, timeout=60).read()
-            im = Image.open(io.BytesIO(data))
+            im = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
             im = im.convert('RGB') if im.mode not in ('RGB',) else im
             im.thumbnail((1600, 1600))
             im.save(path, 'JPEG', quality=82, optimize=True, progressive=True)
