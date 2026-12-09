@@ -93,7 +93,7 @@ const v = __c.renderVals();
         </nav>
       </div>
       <h1 class="h1" style="margin: 56px 0 0; font-size: 140px; line-height: 0.9; font-weight: 600; letter-spacing: -0.05em">Projects</h1>
-      <p class="lede" style="margin: 24px 0 0; max-width: 720px; font-size: 26px; line-height: 1.4; font-weight: 500">A musical, a magazine, an arts night and other things I've made, mostly with friends.</p>
+      <p class="lede" style="margin: 24px 0 0; max-width: 720px; font-size: 26px; line-height: 1.4; font-weight: 500">A musical, a magazine, an arts night and other things I've made with my mates.</p>
       <ul aria-label="Jump to a project" style={`list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; --pillh: ${v.c1t}`}>
         {(v.projects || []).map((p) => (<Fragment>
           <li><a href={`#${p.id}`} class="jump" style={`display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; border: 3px solid ${v.ink}; box-sizing: border-box; background: ${v.c1t2}; font-size: 17px; font-weight: 600`}>{p.name}</a></li>
