@@ -26,7 +26,7 @@ class Component extends DCLogic {
     const st = this.state || {};
     const q = st.q || '', year = st.year ?? 'all', limit = st.limit || 60;
     const needle = q.trim().toLowerCase();
-    const filtered = BOOKS.filter((b) => (year === 'all' || b[0] === year) && (!needle || (b[1] + ' ' + b[2]).toLowerCase().includes(needle)));
+    const filtered = BOOKS.filter((b) => (year === 'all' || (year === 'fav' ? !!b[4] : b[0] === year)) && (!needle || (b[1] + ' ' + b[2]).toLowerCase().includes(needle)));
     const totals = {}; filtered.forEach((b) => { totals[b[0]] = (totals[b[0]] || 0) + 1; });
     const groups = [];
     filtered.slice(0, limit).forEach((b) => {
@@ -51,8 +51,8 @@ class Component extends DCLogic {
         { value: best, label: 'Biggest year (' + perYear[best] + ')' },
         { value: Math.min(...yrs) + '–' + Math.max(...yrs), label: 'Years' }
       ],
-      years: ['all'].concat(yrs, BOOKS.some((b) => !b[0]) ? [0] : []).map((y) => ({
-        label: y === 'all' ? 'All years' : (y ? String(y) : 'Undated'), pressed: year === y ? 'true' : 'false',
+      years: ['all', 'fav'].concat(yrs, BOOKS.some((b) => !b[0]) ? [0] : []).map((y) => ({
+        label: y === 'all' ? 'All years' : y === 'fav' ? 'Favourites' : (y ? String(y) : 'Undated'), fav: y === 'fav', pressed: year === y ? 'true' : 'false',
         bg: year === y ? P.ink : P.c2t2, fg: year === y ? P.c2 : P.ink,
         pick: () => this.setState({ year: y, limit: 60 })
       })),
@@ -112,7 +112,7 @@ const v = __c.renderVals();
       </div>
       <div role="group" aria-label="Filter by year" data-pills data-onbg={v.ink} data-offbg={v.c2t2} data-onfg={v.c2} data-offfg={v.ink} style="display: flex; flex-wrap: wrap; gap: 10px">
         {(v.years || []).map((y) => (<Fragment>
-          <button type="button" data-on-click="y.pick" aria-pressed={y.pressed} style={`height: 44px; padding: 0 18px; border-radius: 999px; border: 3px solid ${v.ink}; background: ${y.bg}; color: ${y.fg}; font: 600 17px 'Instrument Sans', system-ui, sans-serif; cursor: pointer`}>{y.label}</button>
+          <button type="button" data-on-click="y.pick" aria-pressed={y.pressed} style={`height: 44px; padding: 0 18px; border-radius: 999px; border: 3px solid ${v.ink}; background: ${y.bg}; color: ${y.fg}; font: 600 17px 'Instrument Sans', system-ui, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px`}>{(y.fav) && (<svg viewBox="0 0 50 50" width="24" height="24" aria-hidden="true"><polygon points="25.0,1.0 29.3,6.0 35.4,3.4 37.2,9.8 43.8,10.0 42.6,16.5 48.4,19.7 44.5,25.0 48.4,30.3 42.6,33.5 43.8,40.0 37.2,40.2 35.4,46.6 29.3,44.0 25.0,49.0 20.7,44.0 14.6,46.6 12.8,40.2 6.2,40.0 7.4,33.5 1.6,30.3 5.5,25.0 1.6,19.7 7.4,16.5 6.2,10.0 12.8,9.8 14.6,3.4 20.7,6.0" fill={v.c2} stroke={v.ink} stroke-width="4" stroke-linejoin="round"></polygon><polygon points="25.0,15.3 27.7,22.1 35.0,22.6 29.4,27.2 31.2,34.3 25.0,30.4 18.8,34.3 20.6,27.2 15.0,22.6 22.3,22.1" fill={v.ink}></polygon></svg>)}{y.label}</button>
         </Fragment>))}
       </div>
       <p id="summary" style="margin: 0; font-size: 17px; font-weight: 500">{v.summary}</p>
@@ -168,16 +168,16 @@ const setPill=(b,on)=>{const c=b.closest('[data-pills]');b.setAttribute('aria-pr
 
 const st={q:'',year:'all',limit:60};
 const items=[...document.querySelectorAll('section[data-year] li')];
-items.forEach(r=>{r._y=r.closest('section').dataset.year;r._t=r.querySelector('.bmeta').textContent.toLowerCase();});
+items.forEach(r=>{r._y=r.closest('section').dataset.year;r._t=r.querySelector('.bmeta').textContent.toLowerCase();r._fav=!!r.querySelector('.fav');});
 const more=document.querySelector('[data-on-click="showMore"]');
 function apply(){const n=st.q.trim().toLowerCase();let shown=0,total=0;const tot={};
-  items.forEach(r=>{const ok=(st.year==='all'||r._y===st.year)&&(!n||r._t.includes(n));r._ok=ok;if(ok){total++;tot[r._y]=(tot[r._y]||0)+1;}});
+  items.forEach(r=>{const ok=(st.year==='all'||(st.year==='fav'?r._fav:r._y===st.year))&&(!n||r._t.includes(n));r._ok=ok;if(ok){total++;tot[r._y]=(tot[r._y]||0)+1;}});
   items.forEach(r=>{const vis=r._ok&&shown<st.limit;if(vis)shown++;r.hidden=!vis;});
   document.querySelectorAll('section[data-year]').forEach(sec=>{sec.hidden=![...sec.querySelectorAll('li')].some(r=>!r.hidden);const c=tot[sec.dataset.year]||0;const sp=sec.querySelector('h2 span');if(sp)sp.textContent=c+(c===1?' book':' books');});
   document.getElementById('summary').textContent=total?'Showing '+shown+' of '+total+(total===1?' book':' books'):'No books match that. Try another search.';
   if(more)more.hidden=total<=st.limit;}
 document.getElementById('booksearch').addEventListener('input',e=>{st.q=e.target.value;st.limit=60;apply();});
-document.querySelectorAll('[data-on-click="y.pick"]').forEach((b,i)=>b.addEventListener('click',()=>{document.querySelectorAll('[data-on-click="y.pick"]').forEach(x=>setPill(x,x===b));const t=b.textContent.trim();st.year=i===0?'all':(t==='Undated'?'Undated':t);st.limit=60;apply();}));
+document.querySelectorAll('[data-on-click="y.pick"]').forEach((b,i)=>b.addEventListener('click',()=>{document.querySelectorAll('[data-on-click="y.pick"]').forEach(x=>setPill(x,x===b));const t=b.textContent.trim();st.year=i===0?'all':t==='Favourites'?'fav':(t==='Undated'?'Undated':t);st.limit=60;apply();}));
 if(more)more.addEventListener('click',()=>{st.limit+=60;apply();});
 apply();
 </script>
