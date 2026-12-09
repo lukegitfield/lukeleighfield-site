@@ -39,10 +39,10 @@ class Component extends DCLogic {
         { name: 'Eis Life', what: 'Ice cream merch · 2016', href: 'Projects.dc.html#eis-life' }
       ],
       // Latest six from the Reading page. On the real site these come from the same book list, with covers.
-      books: booksData.slice(0, 6).map(([, title, author, isbn], i) => {
+      books: booksData.slice(0, 6).map(([, title, author, isbn, fav], i) => {
         const looks = [[P.c1, P.ink], [P.ink, P.c2], [P.c3t2, P.ink], [P.c3, alt ? P.ink : '#FFFFFF'], [P.c1s, P.ink], ['#FFFFFF', P.ink]];
         const [bg, fg] = looks[i % looks.length];
-        return { title, author, cover: coverFor(title, author, isbn), bg, fg };
+        return { title, author, cover: coverFor(title, author, isbn), fav: !!fav, bg, fg };
       }),
       posts: [
         { date: '18 Jan 2024', title: 'My favourite 50 things from 2023' },
@@ -177,7 +177,7 @@ const v = __c.renderVals();
       </div>
       <ul class="g6" style="flex: 2 1 520px; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; align-content: start">
         {(v.books || []).map((b) => (<Fragment>
-          <li>
+          <li style="position: relative">{(b.fav) && (<span class="fav" title="One I'd recommend" style={`position: absolute; top: -10px; right: -10px; z-index: 2; width: 38px; height: 38px; filter: drop-shadow(2px 2px 0 ${v.ink})`}><svg viewBox="0 0 50 50" width="100%" height="100%" aria-hidden="true"><polygon points="25.0,1.0 29.3,6.0 35.4,3.4 37.2,9.8 43.8,10.0 42.6,16.5 48.4,19.7 44.5,25.0 48.4,30.3 42.6,33.5 43.8,40.0 37.2,40.2 35.4,46.6 29.3,44.0 25.0,49.0 20.7,44.0 14.6,46.6 12.8,40.2 6.2,40.0 7.4,33.5 1.6,30.3 5.5,25.0 1.6,19.7 7.4,16.5 6.2,10.0 12.8,9.8 14.6,3.4 20.7,6.0" fill={v.c2} stroke={v.ink} stroke-width="3" stroke-linejoin="round"></polygon><polygon points="25.0,15.3 27.7,22.1 35.0,22.6 29.4,27.2 31.2,34.3 25.0,30.4 18.8,34.3 20.6,27.2 15.0,22.6 22.3,22.1" fill={v.ink}></polygon></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Recommended</span></span>)}
             <a href="/reading" class="tile" title={`${b.title} by ${b.author}`} style={`position: relative; aspect-ratio: 2 / 3; border-radius: 12px; border: 3px solid ${v.ink}; background: ${b.bg}; color: ${b.fg}; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; box-shadow: 5px 5px 0 ${v.ink}; box-sizing: border-box`}>{(b.cover) && (<img class="cover" src={b.cover} alt="" loading="lazy" onerror="this.remove()">)}
               <span style="padding: 12px 10px 0; font-size: 15px; line-height: 1.12; font-weight: 700; overflow-wrap: anywhere">{b.title}</span>
               <span style="padding: 0 10px 10px; font-size: 11px; line-height: 1.2; font-weight: 600; opacity: .85">{b.author}</span>
