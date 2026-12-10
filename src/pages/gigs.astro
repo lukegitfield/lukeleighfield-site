@@ -317,8 +317,12 @@ const v = __c.renderVals();
     </div>
   </div>
 
-  <main class="px" style="padding: 56px 48px 120px">
+  <main class="px" style="padding: 72px 48px 120px">
     <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin-bottom: 8px">
+        <h2 id="every-gig" class="sh" style="margin: 0; font-size: 72px; line-height: 0.95; font-weight: 600; letter-spacing: -0.04em">Every gig</h2>
+        <p style="margin: 0; max-width: 520px; font-size: 20px; line-height: 1.45; font-weight: 500">{GIGS.length} gigs since {Math.min(...GIGS.map((g) => g[0]))}. Search by town, venue or year.</p>
+      </div>
       <div style="display: flex; flex-wrap: wrap; gap: 16px">
         <div style="flex: 2 1 320px; display: flex; flex-direction: column; gap: 8px">
           <label for="gigsearch" style="font-size: 16px; font-weight: 600">Search venues, cities and acts</label>
