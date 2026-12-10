@@ -1,6 +1,6 @@
 ---
 const SITE = 'https://lukeleighfield.fyi';
-const { title = 'Luke Leighfield', description = "Hi, I'm Luke. I make music, draw people (and dogs) and dream up side projects. I live in East London.", image = '/share.jpg', type = 'website' } = Astro.props;
+const { title = 'Luke Leighfield', description = "Hi, I'm Luke. I make music and art, work as a writer, and dream up side projects. I live in London.", image = '/share.jpg', type = 'website' } = Astro.props;
 const abs = (u) => (u && u.startsWith('/') ? SITE + u : u);
 const url = SITE + Astro.url.pathname;
 const img = abs(image);
@@ -23,6 +23,7 @@ const img = abs(image);
 <meta name="twitter:title" content={title}>
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={img}>
+<slot name="head" />
 <link rel="icon" type="image/svg+xml" href="/img/cf15f1c2637f88e122436c2324745efd.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

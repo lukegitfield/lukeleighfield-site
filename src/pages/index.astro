@@ -58,7 +58,12 @@ class Component extends DCLogic {
 const __c = new Component(); __c.state = null;
 const v = __c.renderVals();
 ---
-<Base title="Luke Leighfield">
+<Base title="Luke Leighfield — writer, musician and artist">
+<script type="application/ld+json" slot="head" set:html={JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Luke Leighfield', url: 'https://lukeleighfield.fyi/',
+  jobTitle: 'Writer', description: "Writer, musician and artist based in London.",
+  sameAs: ['https://www.linkedin.com/in/lukeleighfield/', 'https://instagram.com/lukeleighfield', 'https://lukeleighfield.substack.com', 'https://doggyheaven.fyi']
+})} />
 
 <div style={`font-family: 'Instrument Sans', system-ui, sans-serif; color: ${v.ink}; background: ${v.c1}; overflow-x: hidden; --rowh: ${v.c1}; --cardh: ${v.c1}`}>
 
@@ -81,7 +86,7 @@ const v = __c.renderVals();
           <a href="mailto:lukeleighfield@gmail.com" class="mailcta" style={`display: inline-flex; align-items: center; margin-top: -6px; height: 38px; padding: 0 16px; box-sizing: border-box; border-radius: 999px; background: ${v.ink}; color: ${v.c1t2}; font-size: 17px; font-weight: 600; text-decoration: none`}>Email me</a>
         </nav>
       </div>
-      <p class="intro" style="margin: 72px 0 0; max-width: 900px; font-size: 44px; line-height: 1.22; font-weight: 500; letter-spacing: -0.015em">Hi, I'm Luke. I make music, draw people (and dogs) and dream up side projects. I live in East London.</p>
+      <p class="intro" style="margin: 72px 0 0; max-width: 900px; font-size: 44px; line-height: 1.22; font-weight: 500; letter-spacing: -0.015em">Hi, I'm Luke. I make music and art, work as a writer, and dream up side projects. I live in London.</p>
     </div>
     <img class="face" src={v.face} alt="" aria-hidden="true" style="position: absolute; right: 7%; bottom: -110px; width: 210px">
   </header>
